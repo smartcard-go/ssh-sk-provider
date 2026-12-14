@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Verify OpenSSH ssh-keygen is available
+        run: ssh-keygen -V || true
+      - name: Run pure-Go, race, dlopen, and real ssh-keygen E2E tests
+        run: make test
+      - name: Cross-platform vet
+        run: make vet
+      - name: Build libssh_sk_provider.so
+        run: make build
+
+  test-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Run tests and build libssh_sk_provider.dylib
+        run: make test && make build
