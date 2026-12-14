@@ -2,7 +2,7 @@ module github.com/smartcard-go/ssh-sk-provider
 
 go 1.27
 
-require github.com/smartcard-go/ctap v0.0.0-20261211142218-4db09ff35a58
+require github.com/smartcard-go/ctap v0.0.0-20261214142906-5124b6b38b18
 
 require (
 	github.com/ebitengine/purego v0.11.3 // indirect
